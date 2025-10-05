@@ -1,19 +1,14 @@
-# CosmoTürk — Gezegen Avı için Yapay Zeka (Demo)
+# CosmoTürk — Artificial Intelligence for Planet Hunting (Demo)
 
-Bu depo; NASA **PSCompPars** verisi ile *örnek bir boru hattı* (pipeline) kurarak
-denge sıcaklığı (**Teq**), yıldız akısı ve **ESI-benzeri skor** üretir; basit bir
-RandomForest modeli ile doğruluk hesaplar ve her şeyi bir **demo arayüzüne**
-(`design/index.html`) yazar. Yarışma sonrası bu akış **insansız araç** (kamera +
-LiDAR + sensör) verileriyle gerçek zamana uyarlanacaktır.
+This repository sets up an **example pipeline** using **NASA PSCompPars** data to generate **equilibrium temperature (Teq)**, stellar flux, and an **ESI-like score**; calculates accuracy with a simple **RandomForest model**, and writes everything to a **demo interface** (`design/index.html`). After the competition, this flow will be adapted for real-time use with **unmanned vehicle** (camera + LiDAR + sensor) data.
 
-> **Durum:** Demo • v0.1  
-> **Ad:** CosmoTürk
+> **Status:** Demo • v0.1  
+> **Name:** CosmoTürk
 
 ---
 
-## Klasör Yapısı
+## Folder Structure
 
-```
 gezegen_yapayzeka/
 ├─ data/
 │  └─ pscomppars.csv
@@ -38,50 +33,31 @@ gezegen_yapayzeka/
 ├─ cosmoturk_update_site.py
 ├─ run_all.py
 └─ run_all.bat
-```
 
-## Gereksinimler
+
+---
+
+## Requirements
 - Python 3.8+
 - `pip install pandas numpy matplotlib scikit-learn`
 
-## Veriyi İndirme — PSCompPars
+---
+
+## Data Download — PSCompPars
 1. NASA Exoplanet Archive → **PSCompPars**
-2. **Tabloyu İndir** → **CSV Formatı**
-3. Görünür sütunlar: `pl_name`, `pl_rade`, (`pl_bmasse` veya `pl_masse`), `pl_orbsmax`, `st_teff`, `st_rad`
-4. `data/pscomppars.csv` olarak kaydet
+2. **Download Table** → **CSV Format**
+3. Visible columns: `pl_name`, `pl_rade`, (`pl_bmasse` or `pl_masse`), `pl_orbsmax`, `st_teff`, `st_rad`
+4. Save as `data/pscomppars.csv`
 
-## Kurulum & Çalıştırma
-**Tek tuş:** `run_all.bat`  veya  `python run_all.py`
+---
 
-**Adım adım:**
-```
+## Setup & Running
+**One-click:** `run_all.bat` or `python run_all.py`
+
+**Step-by-step:**
+```bash
 python cosmoturk_pipeline.py
 python cosmoturk_model.py
 python cosmoturk_feature_importance_plot.py
 python cosmoturk_export_table.py
 python cosmoturk_update_site.py
-```
-
-## Üretilen Çıktılar
-- `outputs/cosmoturk_results.csv`
-- `outputs/top_candidates.csv`
-- `outputs/top20.html`
-- `outputs/scatter_radius_mass.png`
-- `outputs/scatter_temp_axis.png`
-- `outputs/model_report.txt`
-- `outputs/feature_importances.csv` + `feature_importances.png`
-- `outputs/metrics.json`
-
-## Demo Arayüzü
-- KPI’lar (Toplam/Aday/Doğruluk) — `cosmoturk_update_site.py` yazar.
-- Görseller ve En İyi 20 Aday tablosu (iframe).
-- Logo: `design/cosmoturk.logo.jpg` değiştirilebilir.
-
-## Sorun Giderme
-- Doğruluk boşsa: önce `cosmoturk_model.py` (metrics.json üretmeli).
-- Tablo siyahsa: `cosmoturk_export_table.py` güncel sürümü çalıştır.
-- CSV sütunları yoksa: indirmede gerekli sütunları görünür yap.
-
-## Lisans ve Atıf
-- Veri: NASA Exoplanet Archive — PSCompPars
-- Kod: demo amaçlı; uygun bir açık kaynak lisansı ile kullanılabilir
