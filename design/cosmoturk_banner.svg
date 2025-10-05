@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1400" height="220" viewBox="0 0 1400 220" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FFC8"/>
+      <stop offset="55%" stop-color="#6C63FF"/>
+      <stop offset="100%" stop-color="#FF2E88"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="220" fill="#0B1023"/>
+  <g>
+    <circle cx="120" cy="110" r="60" fill="none" stroke="url(#g)" stroke-width="10"/>
+    <ellipse cx="120" cy="110" rx="95" ry="30" fill="url(#g)" opacity="0.12"/>
+  </g>
+  <g transform="translate(250,60)">
+    <text x="0" y="60" fill="url(#g)" font-family="Orbitron, Poppins, Arial" font-weight="800" font-size="64" letter-spacing="1.5">CosmoTürk</text>
+    <text x="2" y="100" fill="#CBD5E1" font-family="Inter, Arial" font-size="18" opacity="0.9">Gezegen Avı için Yapay Zeka</text>
+  </g>
+</svg>

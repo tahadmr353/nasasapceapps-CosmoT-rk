@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CosmoTürk — Gezegen Avı için Yapay Zeka</title>
+
+  <!-- Tema dosyan (varsa) -->
+  <link rel="stylesheet" href="cosmoturk_theme.css" />
+
+  <!-- Fallback stiller (tema bulunamazsa) -->
+  <style>
+    :root{--bg:#0b1020;--panel:#141a2d;--text:#e8edff;--muted:#a5b0d6;--border:#232b47;--head:#1a2242}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',sans-serif}
+    .wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+    .banner{display:flex;gap:16px;align-items:center}
+    .logo{height:64px;width:auto;display:block}
+    h1{font-size:36px;margin:10px 0 4px}
+    .badge{display:inline-block;font-size:12px;background:#1c2340;color:#cbd6ff;padding:6px 10px;border-radius:999px}
+    .muted{color:var(--muted)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+    .kpi{background:var(--panel);padding:18px;border-radius:14px;border:1px solid var(--border)}
+    .kpi-title{color:var(--muted);font-size:14px}
+    .value{font-size:28px;margin-top:6px}
+    .card{background:var(--panel);padding:18px;border-radius:14px;border:1px solid var(--border);margin:18px 0}
+    a{color:#c7b2ff;text-decoration:none} a:hover{text-decoration:underline}
+    img{max-width:100%;display:block;border-radius:12px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    @media (max-width:900px){.kpi-grid,.grid-3,.grid-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Üst başlık -->
+    <div class="banner">
+      <!-- LOGO: cosmoturk.logo.jpg -->
+      <img class="logo" src="cosmoturk.logo.jpg" alt="CosmoTürk Logo"
+           style="border-radius:12px; background:#141a2d; padding:6px; box-shadow:0 4px 20px rgba(0,0,0,.35)" />
+      <div>
+        <h1>CosmoTürk — Gezegen Avı için Yapay Zeka</h1>
+        <div class="badge">v0.1 • Tasarım / Demo</div>
+      </div>
+    </div>
+
+    <p class="muted" style="margin-top:10px">
+      Bu demo, yarışma sürecinde örnek veriyle akışı gösterir. Yarışma sonrası
+      <b>insansız araç (kamera + LiDAR + sensörler)</b> verilerinizle CosmoTürk
+      skorlaması (ESI-benzeri) gerçek zamana uyarlanacaktır.
+    </p>
+
+    <!-- KPI'lar (betikler regex ile güncelliyor: 'Toplam gezegen' / 'Yaşanabilir aday' / 'Model doğruluğu') -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-title">Toplam gezegen</div>
+        <div class="value">5371</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">Yaşanabilir aday</div>
+        <div class="value">71</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">Model doğruluğu</div>
+        <div class="value">99.7%</div>
+      </div>
+    </div>
+
+    <!-- Amaç / Yöntem / Çıktılar -->
+    <div class="grid-3">
+      <section class="card">
+        <h3>Amaç</h3>
+        <p>
+          Fiziksel büyüklükler (yarıçap, kütle, yıldıza uzaklık, yıldız sıcaklığı)
+          üzerinden <b>denge sıcaklığı</b> ve <b>ışınım akısı</b> türetilip
+          <b>ESI-benzeri</b> bir skorla adayların önceliklendirilmesi.
+        </p>
+      </section>
+
+      <section class="card">
+        <h3>Yöntem</h3>
+        <ul class="muted" style="line-height:1.8">
+          <li>Veri: <code>PSCompPars</code> (CSV)</li>
+          <li>Türetilenler: <code>stellar_flux_rel</code>, <code>Teq_K</code></li>
+          <li>Skor: ESI-benzeri (yarıçap/kütle/Teq yakınlığı)</li>
+          <li>Etiket: <code>label = (ESI ≥ 0.80)</code></li>
+          <li>ML: RandomForest — doğruluk KPI’sına yazılır</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h3>Çıktılar</h3>
+        <ul class="muted" style="line-height:1.8">
+          <li><a href="../outputs/cosmoturk_results.csv">cosmoturk_results.csv</a></li>
+          <li><a href="../outputs/top_candidates.csv">top_candidates.csv</a></li>
+          <li><a href="../outputs/model_report.txt">model_report.txt</a></li>
+          <li><a href="../outputs/feature_importances.csv">feature_importances.csv</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Görseller -->
+    <section class="card">
+      <h3>Görseller</h3>
+      <div class="grid-2">
+        <div>
+          <img src="../outputs/scatter_radius_mass.png" alt="R vs M (renk=ESI)">
+          <div class="muted" style="margin-top:6px">Gezegen yarıçapı – kütle dağılımı (renk: ESI)</div>
+        </div>
+        <div>
+          <img src="../outputs/scatter_temp_axis.png" alt="a vs Teq (renk=ESI)">
+          <div class="muted" style="margin-top:6px">Yarı büyük eksen – denge sıcaklığı (renk: ESI)</div>
+        </div>
+      </div>
+
+      <!-- Özellik önemleri grafiği -->
+      <img src="../outputs/feature_importances.png"
+           alt="Feature importances"
+           style="max-width:100%; border-radius:12px; margin-top:12px">
+    </section>
+
+    <!-- En iyi 20 aday (gömülü tablo) -->
+    <section class="card" style="margin-top:16px">
+      <h3>En İyi 20 Aday</h3>
+      <iframe src="../outputs/top20.html"
+              style="width:100%; height:420px; border:none; background:transparent;"></iframe>
+    </section>
+
+    <section class="card">
+      <h3>Notlar</h3>
+      <ul class="muted" style="line-height:1.8">
+        <li>KPI’lar: <code>cosmoturk_update_site.py</code> ve
+            <code>cosmoturk_model.py</code> tarafından otomatik güncellenir.</li>
+        <li>Tek tuş: <code>run_all.py</code> → tüm boru hattı + KPI yazımı.</li>
+        <li>Yarışma sonrası: uçuş verisi (kamera/LiDAR/sensör) ile gerçek CosmoScore.</li>
+      </ul>
+    </section>
+
+    <p class="muted" style="text-align:center;margin:24px 0 8px">© CosmoTürk — demo</p>
+  </div>
+</body>
+</html>

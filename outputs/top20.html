@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Top 20</title>
+<style>
+  :root {
+    --bg:#0b1020; --panel:#141a2d; --text:#e8edff; --muted:#a5b0d6; --border:#232b47; --head:#1a2242;
+  }
+  html,body {
+    margin:0; background:var(--bg); color:var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Arial, sans-serif;
+  }
+  #tbl {
+    width:100%; border-collapse:collapse; background:transparent; color:var(--text);
+  }
+  #tbl thead th {
+    position:sticky; top:0; z-index:2;
+    background:var(--head); color:#cfd6ff; text-align:left;
+    padding:10px; border-bottom:1px solid var(--border);
+  }
+  #tbl td {
+    padding:10px; border-bottom:1px solid var(--border);
+  }
+  #tbl tr:nth-child(even) td { background:var(--panel); }
+  #tbl tr:hover td { background:#1c2545; }
+</style>
+</head>
+<body>
+<table class="dataframe" id="tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>name</th>
+      <th>radius_earth</th>
+      <th>mass_earth</th>
+      <th>Teq_K</th>
+      <th>ESI</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GJ 1002 b</td>
+      <td>1.030</td>
+      <td>1.080</td>
+      <td>231.077339</td>
+      <td>0.965913</td>
+    </tr>
+    <tr>
+      <td>Kepler-1649 b</td>
+      <td>1.017</td>
+      <td>1.030</td>
+      <td>303.598663</td>
+      <td>0.962416</td>
+    </tr>
+    <tr>
+      <td>Teegarden's Star c</td>
+      <td>1.020</td>
+      <td>1.050</td>
+      <td>217.457248</td>
+      <td>0.961785</td>
+    </tr>
+    <tr>
+      <td>Proxima Cen b</td>
+      <td>1.020</td>
+      <td>1.055</td>
+      <td>218.272808</td>
+      <td>0.961651</td>
+    </tr>
+    <tr>
+      <td>Kepler-1649 c</td>
+      <td>1.060</td>
+      <td>1.200</td>
+      <td>270.183651</td>
+      <td>0.949731</td>
+    </tr>
+    <tr>
+      <td>TOI-700 e</td>
+      <td>0.953</td>
+      <td>0.818</td>
+      <td>270.590533</td>
+      <td>0.947913</td>
+    </tr>
+    <tr>
+      <td>Teegarden's Star b</td>
+      <td>1.050</td>
+      <td>1.160</td>
+      <td>288.223710</td>
+      <td>0.946390</td>
+    </tr>
+    <tr>
+      <td>TRAPPIST-1 f</td>
+      <td>1.045</td>
+      <td>1.039</td>
+      <td>199.293994</td>
+      <td>0.944339</td>
+    </tr>
+    <tr>
+      <td>TOI-700 d</td>
+      <td>1.073</td>
+      <td>1.250</td>
+      <td>245.116138</td>
+      <td>0.943940</td>
+    </tr>
+    <tr>
+      <td>YZ Cet d</td>
+      <td>1.030</td>
+      <td>1.090</td>
+      <td>326.342028</td>
+      <td>0.938504</td>
+    </tr>
+    <tr>
+      <td>Wolf 1069 b</td>
+      <td>1.080</td>
+      <td>1.260</td>
+      <td>228.928456</td>
+      <td>0.930443</td>
+    </tr>
+    <tr>
+      <td>K2-239 c</td>
+      <td>1.000</td>
+      <td>0.972</td>
+      <td>377.345784</td>
+      <td>0.926220</td>
+    </tr>
+    <tr>
+      <td>K2-72 d</td>
+      <td>1.010</td>
+      <td>1.010</td>
+      <td>381.588421</td>
+      <td>0.925490</td>
+    </tr>
+    <tr>
+      <td>Ross 128 b</td>
+      <td>1.110</td>
+      <td>1.400</td>
+      <td>280.541821</td>
+      <td>0.909294</td>
+    </tr>
+    <tr>
+      <td>G 261-6 b</td>
+      <td>1.100</td>
+      <td>1.370</td>
+      <td>291.301424</td>
+      <td>0.908514</td>
+    </tr>
+    <tr>
+      <td>TRAPPIST-1 c</td>
+      <td>1.097</td>
+      <td>1.308</td>
+      <td>311.056745</td>
+      <td>0.906215</td>
+    </tr>
+    <tr>
+      <td>TRAPPIST-1 e</td>
+      <td>0.920</td>
+      <td>0.692</td>
+      <td>228.615268</td>
+      <td>0.905121</td>
+    </tr>
+    <tr>
+      <td>G 192-15 b</td>
+      <td>1.020</td>
+      <td>1.030</td>
+      <td>416.626482</td>
+      <td>0.904608</td>
+    </tr>
+    <tr>
+      <td>K2-129 b</td>
+      <td>1.040</td>
+      <td>1.120</td>
+      <td>383.667580</td>
+      <td>0.903736</td>
+    </tr>
+    <tr>
+      <td>YZ Cet c</td>
+      <td>1.050</td>
+      <td>1.140</td>
+      <td>375.272930</td>
+      <td>0.903422</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
